@@ -1,0 +1,56 @@
+{
+  "name": "emailzeno",
+  "version": "0.1.0",
+  "description": "Official Node/TypeScript client for the EmailZeno real-time SMTP email verification API.",
+  "keywords": [
+    "email-verification",
+    "smtp",
+    "emailzeno",
+    "email-validation"
+  ],
+  "homepage": "https://emailzeno.com",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/emailzeno/emailzeno-sdks.git",
+    "directory": "sdks/node"
+  },
+  "license": "MIT",
+  "author": "EmailZeno",
+  "type": "module",
+  "main": "./dist/index.cjs",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js",
+      "require": "./dist/index.cjs"
+    }
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE",
+    "CHANGELOG.md"
+  ],
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "build": "tsup",
+    "dev": "tsup --watch",
+    "typecheck": "tsc --noEmit",
+    "lint": "eslint src test",
+    "test": "vitest run",
+    "test:watch": "vitest"
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.20.0",
+    "@types/node": "^22.10.0",
+    "eslint": "^9.20.0",
+    "tsup": "^8.3.5",
+    "typescript": "^5.7.3",
+    "typescript-eslint": "^8.20.0",
+    "vitest": "^3.0.0"
+  }
+}
