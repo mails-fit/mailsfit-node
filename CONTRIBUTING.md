@@ -1,22 +1,22 @@
 # Contributing
 
-Thanks for helping improve the EmailZeno SDKs.
+Thanks for helping improve the mails.fit Node SDK.
 
-## Ground rules
+## Setup
 
-- All SDKs implement the shared [SDK Contract](https://github.com/emailzeno/emailzeno-sdks/blob/main/CONTRACT.md).
-  Behavior changes that affect the contract must be proposed there first, then rolled to every language.
-- Keep the public surface consistent across languages (same methods, same error taxonomy, same retry policy).
-- **Never** auto-retry credit-mutating POSTs (`verify`, `verifyBulk`, autoresponder push).
-- **Never** commit secrets. Test fixtures use obvious fakes (`ec_test_EXAMPLE`), never a real `ec_live_` key.
+```sh
+npm install
+npm run lint     # biome + tsc
+npm test         # vitest, against a local mock server (no network)
+npm run build    # ESM + CJS + types into dist/
+```
 
-## Workflow
+## Guidelines
 
-1. Open an issue describing the change.
-2. Fork, branch, implement with tests (mock the HTTP layer — no live API calls in CI).
-3. Run the language's lint + typecheck + tests locally.
-4. Open a PR referencing the issue. CI (tests + secret scan) must pass.
+- Keep the package free of runtime dependencies.
+- The API reference is https://api.mails.fit/v1/openapi.json; request and response field names
+  stay as the API spells them (snake_case).
+- Add a test for every behavior change. Tests must not touch the real API.
+- Use conventional commit messages (`feat:`, `fix:`, …) and add a CHANGELOG entry.
 
-## Releasing
-
-Maintainers only. Tag `vX.Y.Z`; the release workflow publishes to the registry (OIDC/trusted-publisher where available). See `RELEASE.md`.
+Report security issues privately through GitHub security advisories (Security tab, "Report a vulnerability"), not in a public issue.

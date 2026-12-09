@@ -1,12 +1,12 @@
 # Changelog
 
-All notable changes to this SDK are documented here.
-Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versioning: [SemVer](https://semver.org/).
+## 0.1.0 - 2026-12-10
 
-## [Unreleased]
-
-## [0.1.0] - TBD
-### Added
-- Initial release: single verify, bulk verify (async job), job status + results, usage, ping.
-- Typed models (both EmailZeno + Emailable-compatible fields) and typed error taxonomy.
-- GET-only auto-retry with backoff; HTTPS-enforced base URL.
+- First release: client for every public mails.fit API operation (verify, batch verify, lists and
+  list monitoring, REST hooks, blacklist monitors, enrich, placement tests, tools, finder tasks).
+- Polling helpers: `verify`, `lists.waitUntilDone`, `finderTasks.waitUntilDone`; they throw
+  `WaitTimeoutError` when the timeout elapses.
+- Automatic `Idempotency-Key` on verify, batch verify and list creation, reused across retries.
+- Typed errors, retries for 429/503 (honoring `Retry-After`) and GET network errors.
+- `verifyWebhookSignature` for signed webhook and REST hook deliveries.
+- ESM and CommonJS builds with TypeScript types; no runtime dependencies.

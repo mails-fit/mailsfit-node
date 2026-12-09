@@ -1,56 +1,62 @@
 {
-  "name": "emailzeno",
+  "name": "mailsfit",
   "version": "0.1.0",
-  "description": "Official Node/TypeScript client for the EmailZeno real-time SMTP email verification API.",
-  "keywords": [
-    "email-verification",
-    "smtp",
-    "emailzeno",
-    "email-validation"
-  ],
-  "homepage": "https://emailzeno.com",
+  "description": "Official Node.js and TypeScript SDK for the mails.fit email verification API",
+  "license": "MIT",
+  "author": "mails.fit",
+  "homepage": "https://mails.fit/docs",
   "repository": {
     "type": "git",
-    "url": "https://github.com/emailzeno/emailzeno-sdks.git",
-    "directory": "sdks/node"
+    "url": "git+https://github.com/mailsfit/mailsfit-node.git"
   },
-  "license": "MIT",
-  "author": "EmailZeno",
+  "bugs": "https://github.com/mailsfit/mailsfit-node/issues",
+  "keywords": [
+    "mails.fit",
+    "email",
+    "email-verification",
+    "deliverability",
+    "sdk"
+  ],
   "type": "module",
   "main": "./dist/index.cjs",
   "module": "./dist/index.js",
   "types": "./dist/index.d.ts",
   "exports": {
     ".": {
-      "types": "./dist/index.d.ts",
-      "import": "./dist/index.js",
-      "require": "./dist/index.cjs"
-    }
+      "import": {
+        "types": "./dist/index.d.ts",
+        "default": "./dist/index.js"
+      },
+      "require": {
+        "types": "./dist/index.d.cts",
+        "default": "./dist/index.cjs"
+      }
+    },
+    "./package.json": "./package.json"
   },
   "files": [
     "dist",
     "README.md",
-    "LICENSE",
-    "CHANGELOG.md"
+    "CHANGELOG.md",
+    "LICENSE"
   ],
+  "sideEffects": false,
   "engines": {
     "node": ">=18"
   },
   "scripts": {
     "build": "tsup",
-    "dev": "tsup --watch",
     "typecheck": "tsc --noEmit",
-    "lint": "eslint src test",
+    "lint": "biome check . && tsc --noEmit",
+    "format": "biome check --write .",
     "test": "vitest run",
-    "test:watch": "vitest"
+    "prepublishOnly": "npm run lint && npm test && npm run build"
   },
   "devDependencies": {
-    "@eslint/js": "^9.20.0",
-    "@types/node": "^22.10.0",
-    "eslint": "^9.20.0",
-    "tsup": "^8.3.5",
-    "typescript": "^5.7.3",
-    "typescript-eslint": "^8.20.0",
-    "vitest": "^3.0.0"
+    "@biomejs/biome": "^2.6.10",
+    "@types/node": "^22.0.0",
+    "tsup": "^8.5.1",
+    "typescript": "~5.9.0",
+    "vitest": "^3.2.4"
   }
 }

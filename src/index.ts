@@ -1,46 +1,32 @@
-export { EmailZeno, default } from './client.js';
-export type { EmailZenoOptions, ListJobsParams, GetJobResultsParams } from './client.js';
-
+export { Client, MailsFit, type VerifyBatchOptions, type VerifyOptions } from "./client";
 export {
-  EmailZenoError,
+  ApiConnectionError,
+  ApiError,
   AuthenticationError,
   InsufficientCreditsError,
+  MailsFitError,
+  NotFoundError,
   PermissionError,
-  ValidationError,
   RateLimitError,
-  ServiceUnavailableError,
-  EmailZenoTimeoutError,
-  ConnectionError,
-} from './errors.js';
-
-export { isBulkJobTestModeResult, isTerminalJobStatus } from './models.js';
+  ValidationError,
+  WaitTimeoutError,
+} from "./errors";
+export type { ClientOptions } from "./http-transport";
 export type {
-  VerifyStatus,
-  VerifyState,
-  QualityBand,
-  SignalKey,
-  SignalKind,
-  VerifySignal,
-  VerifyResult,
-  VerifyResultWithHelpers,
-  BulkJob,
-  BulkJobTestModeResult,
-  VerifyBulkResponse,
-  JobStatusValue,
-  JobStatus,
-  JobStatusEnvelope,
-  JobListResponse,
-  JobResultRow,
-  JobResultsResponse,
-  PaginationMeta,
-  PingResult,
-  UsagePlan,
-  UsageDailyQuota,
-  Usage,
-  UsageSeriesPoint,
-  UsageSeries,
-  AutoresponderConnection,
-  AutoresponderList,
-  AutoresponderPush,
-  AutoresponderPushRequest,
-} from './models.js';
+  CreateListParams,
+  DownloadFilter,
+  FinderTasks,
+  Hooks,
+  IdempotencyOptions,
+  ListMonitor,
+  Lists,
+  Monitors,
+  PlacementTests,
+  Tools,
+  UploadData,
+  UploadListParams,
+  WaitOptions,
+} from "./resources";
+export type * from "./types";
+export { VERSION } from "./version";
+export { computeWebhookSignature, verifyWebhookSignature } from "./webhook-signature";
