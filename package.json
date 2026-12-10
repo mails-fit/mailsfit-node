@@ -1,21 +1,39 @@
 {
   "name": "mailsfit",
   "version": "0.1.0",
-  "description": "Official Node.js and TypeScript SDK for the mails.fit email verification API",
+  "description": "Official mails.fit SDK for Node.js and TypeScript: email verification API, bulk email list cleaning, email finder, SPF/DKIM/DMARC and blacklist checks",
   "license": "MIT",
-  "author": "mails.fit",
-  "homepage": "https://mails.fit/docs",
+  "author": {
+    "name": "mails.fit",
+    "email": "support@mails.fit",
+    "url": "https://mails.fit"
+  },
+  "homepage": "https://mails.fit",
   "repository": {
     "type": "git",
     "url": "git+https://github.com/mails-fit/mailsfit-node.git"
   },
-  "bugs": "https://github.com/mails-fit/mailsfit-node/issues",
+  "bugs": {
+    "url": "https://github.com/mails-fit/mailsfit-node/issues",
+    "email": "support@mails.fit"
+  },
   "keywords": [
-    "mails.fit",
-    "email",
-    "email-verification",
+    "email verification",
+    "email validation",
+    "email verifier",
+    "bulk email verification",
+    "email list cleaning",
+    "disposable email",
+    "catch-all",
+    "smtp check",
+    "email finder",
     "deliverability",
-    "sdk"
+    "spf",
+    "dkim",
+    "dmarc",
+    "mcp",
+    "mails.fit",
+    "typescript"
   ],
   "type": "module",
   "main": "./dist/index.cjs",
