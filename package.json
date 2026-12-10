@@ -7,9 +7,9 @@
   "homepage": "https://mails.fit/docs",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/mailsfit/mailsfit-node.git"
+    "url": "git+https://github.com/mails-fit/mailsfit-node.git"
   },
-  "bugs": "https://github.com/mailsfit/mailsfit-node/issues",
+  "bugs": "https://github.com/mails-fit/mailsfit-node/issues",
   "keywords": [
     "mails.fit",
     "email",

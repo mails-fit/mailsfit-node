@@ -24,5 +24,5 @@ jobs:
       - run: npm run lint
       - run: npm test
       - run: npm run build
-      # Trusted publishing (OIDC): configure github.com/mailsfit/mailsfit-node as a trusted publisher on npmjs.com.
+      # Trusted publishing (OIDC): configure github.com/mails-fit/mailsfit-node as a trusted publisher on npmjs.com.
       - run: npm publish --provenance --access public
